@@ -1,0 +1,11 @@
+#The Programming interface of AnaGate product line
+The AnaGate product line consist of several hardware devices which offer access to different bus systems (I2C, SPI, *CAN*). The AnaGate device offers its functionality as a so-called *TCP server*. It creates a socket with its IP address and a device-specific port number. On the models with CAN interface(s) a separate socket with a different port number is created for each existing CAN interface. Accessing to the different models of the AnaGate product line is always done via the most frequently used network protocol *TCP (Transmission Control Protocol)*.
+The library interface of the AnaGate API is implemented in the programming language C (Check "Chapter 3. Common function reference":http://www.anagate.de/download/Manual-AnaGateAPI2-en.pdf).
+In our package, the directory *"/AnagateCAN/AnaGateAPI-CAN-1.11-2.13":https://github.com/ahmedqamesh/AnagateCAN/tree/master/AnaGateAPI-CAN-1.11-2.13* includes:
+## The AnaGate API for "Windows (32/64 bit)":http://www.anagate.de/download/API/AnaGateAPI-SPI-1.3-2.13.zip .
+## The AnaGate API for  "Linux X86 (32/64bit) / Embedded Linux ARM":http://www.anagate.de/download/API/AnaGateAPI-SPI-1.3-2.13.tar.bz2.
+In our package, the directory *"/AnagateCAN/analib":https://github.com/ahmedqamesh/AnagateCAN/tree/master/analib* includes:
+## *"include":https://github.com/ahmedqamesh/AnagateCAN/tree/master/analib/include*: Where all the header files from AnaGate API Software in C exists
+## *"lib":https://github.com/ahmedqamesh/AnagateCAN/tree/master/analib/lib* : where all library files from AnaGate API Software exists .
+## Different classes are defined
+
