@@ -1,0 +1,65 @@
+The CAN bus is a bus system with a large data transfer rate, which enables serial data exchange between *electronic control units* (ECUs) .
+# *CAN Benefits*
+## *Low-Cost, Lightweight Network*: CAN provides an inexpensive, durable network that helps multiple CAN devices communicate with one another. An advantage to this is that (ECUs) can have a single CAN interface rather than analog and digital inputs to every device in the system.
+## *Broadcast Communication*: Each of the devices on the network has a CAN controller chip on it and can see all transmitted messages. Each device can decide if a message is relevant or if it should be filtered. This structure allows modifications to CAN networks with minimal impact.  Additional non-transmitting nodes can be added without modification to the network. 
+## *Priority*: Every message has a priority, so if two nodes try to send messages simultaneously, the one with the higher priority gets transmitted and the one with the lower priority gets postponed.  This arbitration is non-destructive and results in non-interrupted transmission of the highest priority message.  This also allows networks to meet deterministic timing constraints.
+## *Error Capabilities*: The CAN specification includes a Cyclic Redundancy Code (CRC) to perform error checking on each frame's contents.  Frames with errors are disregarded by all nodes, and an error frame can be transmitted to signal the error to the network.  Global and local errors are differentiated by the controller, and if too many errors are detected, individual nodes can stop transmitting errors or disconnect itself from the network completely.
+The figure below shows a world without CAN versus with CAN<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/withwithoutCAN.jpeg" width="500"  title=""></p>
+## *The data transfer rate*
+The data transfer rates of the CAN bus depend on the bus length as it is shown below. <p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/bitratevslength.png" title=""></p>Bit rates up to 1 Mbit/s are possible at network lengths below 40 m. Decreasing the bit rate allows longer network distances (e.g.,500 m at 125 kbit/s). 
+
+# *CAN bus modules communication*
+The bus is either *copper cable* or *fiber optic*. In the case of copper cables (Our case), the CAN bus works with two twisted wires, *CAN_HIGH* and *CAN_LOW* ( symmetrical signal transmission ). *CAN_GND* (ground) as a third wire is optional, but often along with a fourth wire to the *5V* power supply. When the CAN bus is in idle mode, both lines (*CAN_HIGH* and *CAN_LOW*) carry *2.5V* with a zero differential voltage(*Recessive* idle state). When data bits are being transmitted, *CAN_HIGH* line goes to *3.5V* and *CAN_LOW* drops to *1.5V*, thereby generating a *2.5V* differential between the lines (*Dominant* state).<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/1280px-Canbus_levels.svg.png" width="300" title=""></p> *Note*:Since communication relies on a voltage differential between the two bus lines, the CAN bus is NOT sensitive to inductive spikes, electrical fields or other noise. This makes CAN bus a reliable choice for networked communications on mobile equipment.
+At higher data rates (high-speed CAN), the voltage swing between the two states is relatively low: in the recessive idle state the differential voltage is zero (both cores about 2.5 V above ground), in  it is at least 2 V (CAN_HIGH> 3, 5V, CAN_LOW <1.5V). At each end of the bus line there should be a termination resistor of *120 ohms* to avoid reflection.
+# *Object identifiers*
+In the bus network topology,each control unit is connected to the bus directly via a CAN interface (bus controller + bus transceiver). Once data packets are sent over the bus, each ECU (or Node) will first checks whether the data packets are of importance to it. This is done via so-called *Object identifier*, which are contained in each data packet and provide information about data content (e.g temperature, voltage or pressure ) and the priority of the information (e.g the Messages with the highest priority(low ID) will be sent first , the other messages follow priority (Higher ID) as soon as the bus is free again). 
+The specification of CAN protocol defines two identifier formats:
+## *11-bit identifier*, also called "base frame format" (*CAN 2.0A*).
+## *29-bit identifier*, also called "Extended frame format" (*CAN 2.0B*).
+# *CAN Application Layer (CAL)*
+The transferred data according to CAN specifications are described via *CAL* (CAN Application Layer). CAL is a general description language defines the commands, responses, data types, and status reporting supported by CAN protocol. These physical layers classify certain aspects of the CAN network, such as electrical levels, signaling schemes, cable impedance, maximum baud rates, and more. The figure below shows OSI model (*Open Systems Interconnection model*) for the standard *CAN ISO 11898-1*<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/CANISOStandards.png" width="400" title=""></p> where the *PHYSICAL LAYER* serves The *DATA LINK LAYER* which describes the data communication based on the CAN Specification 2.0B. It decomposes the data into packets or data frames which are to be transmitted via an interface. 
+The *PHYSICAL LAYER* itself describes a pure hardware and its transmission including all necessary parameters such as electrical, optical or mechanical specifications.
+The *DATA LINK LAYER* has two sub-layers:
+## LLC (Logical Link Control): It gives the user an interface that is independent from the underlying MAC layer.
+## MAC (Medium Acces Control): It controls who gets access to the medium to send a message.
+
+The functionality of a device (a node) can be accessed
+*CAL* provides an application layer service elements called *CMS* (CAN-based message specification) which offers objects of type variable, event and domain to design and specify how the functionality of a device (a node) can be accessed through its CAN interface.
+
+The essential problem in defining an open CAN environment, is the distribution of the *COB Identifiers*. A COB Identifier determines the priority for the MAC protocol of that COB.
+Therefore, the value of the identifiers may not be fixed by the suppliers of the different CAN
+modules since the systems integrator wants to have system-wide control over the priorities of
+the COB's. 
+
+The DBT offers a dynamic distribution of the identifiers by one module (the DBT
+Master) to the other modules (DBT Slaves). LMT offers the possibility to let one module (the LMT Master) control the settings of certain layer parameters at another module (LMT Slave) via the CAN Network.
+
+
+CAL provides all network management services and message protocols, but *it does not define the contents of the CMS objects* or *the kind of objects being communicated*. CANopen was developed to solve this problem. 
+
+
+
+CANopen is built on top of CAL, using a subset of CAL services and communication protocols; it provides an implementation of a distributed control system using the services and protocols of CAL. It does this in such a way that nodes can range from simple to complex in their functionality without compromising interoperability between the nodes in the network.
+
+
+
+ 
+
+ 
+
+# "Anagate CAN x2":http://www.anagate.de/download/Manual-AnaGateCAN-X2-en.pdf Communication:
+## CAN Bus:
+The connectors *CAN port A* and *CAN port B* includes 4 pole plug to connect the CAN bus [High, -, Low, GND]. While for the Powering of the Anagate controller itself two-pole clamping socket [+24V,GND] can be used to connect an external power supply.
+## Gateway connection to PC:
+For a direct connection to a PC, the AnaGate CAN Gateway is connected with the Ethernet via RJ45 socket.<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/AnagateCANDevice.png" width="900" title=""></p>
+## Powering:
+The AnaGate CAN Gateway must be supplied via the power plug with a recommended tension from 9 to 24 V. Two AC/DC Power Adapters are used ["Alcron  MW 1000 GS":https://nn-electronic.de/stabi.htm (Set to 9V)and "Netzteil stabilisiert MW-9112 GS":https://www.anibis.ch/de/d-handwerk-~-garten-elektrowerkzeuge-~-elektromaterial-akkus-~-batterien--1338/alimentation-r%C3%A9gulateur-intertronic--21700241.aspx (Set to 6V)
+<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/PoweringAnaGate.png" width="300" title=""></p>
+## Communication between Nodes
+A 9pin VGA IDC connection flat ribbon cable is used for the communication between nodes.<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/ribbon_cable.png" width="300" title=""></p>
+## AnaGate termination resistor 
+The termination resistor of the AnaGate is driven by a FET transistor. The resistor itself has *110 Ohm* while the internal resistance of the FET is *10 Ohm* if the FET is activated. So the resulting resistance is *120 Ohm*, as required by the CAN bus.
+
+
+
+
