@@ -1,0 +1,16 @@
+*CANopen* is built on top of *CAL*, using a subset of CAL services and communication protocols; it provides an implementation of a distributed control system using the services and protocols of CAL (By implementing an Application layer of the OSI model via a set of standards).<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/CANopen-CAN-Bus-OSI-Layers-CiA-Standards-301-302-401-402.png" width="400" title=""></p>
+#*CANopen CAN Frame*
+CANopen standard allocates the first *4 bits* to a function code and the next *7 bits* of the 11 bit message identifier (*COB-ID*) to address each node on the network with a predefined *node ID* In this way, the number of devices in the CAN network ranges between *0-127 (2^7)*.<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/CANopen-COB-ID-Message-Format-CAN-Frame_2.png" width="700" title=""></p
+# *CANopen Communication Services*
+The table below shows different Communication Services available by *CANopen*, each defined with a *COB-ID*. The *COB-ID* details which node is sending/receiving data - and what service is used.<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/CANopen-Identifier-Allocation-PDO-SDO-Standardized-Table_3.png" width="700" title=""></p>
+In our Project *"CANopen Specifications for the DCSController"* we are interested in sending messages or starting communicating with the hardware (Detector) when it has received a request from the control station. For that reason the *SDO ANopen Communication service* is used. The *SDO* services utilize a "client/server" behavior where it can access/change values in the object dictionary of a CANopen device.
+For this reason the following settings in our CAN message will be considered
+<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/CANopen-SDO.png" width="700" title=""></p>
+*Example(1)*: Read message by client node (Our *Controller*) from a server node (Our *FPGA* with *Node-ID =8*).
+The SDO 'receive' CAN frame looks as below<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/SDOmessage.png" width="700" title=""></p>*COB-ID* = 608 reflects the use of an ‘SDO receive’ (COB-ID = 600 + 8).
+*CCS* (client command specifier) is the transfer type (e.g. 1: Download, 2: Upload)
+*n* is the #bytes in data bytes 4-7 that do not contain data (valid if e & s are set)
+## If set, *e* indicates an “expedited transfer” (all data is in a single CAN frame)
+## If set, *s* indicates that data size is shown in n
+*Index* (16 bits) and *subindex* (8 bits) reflect the OD address to be accessed
+Finally, bytes 4-7 contains the data to be downloaded to node 8.
