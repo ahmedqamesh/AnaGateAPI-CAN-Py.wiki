@@ -9,4 +9,12 @@ The directory *"/AnagateCAN/analib":https://github.com/ahmedqamesh/AnagateCAN/tr
 ## *"include":https://github.com/ahmedqamesh/AnagateCAN/tree/master/analib/include*: Where all the header files from AnaGate API Software in C exists
 ## *"lib":https://github.com/ahmedqamesh/AnagateCAN/tree/master/analib/lib* : where all library files from AnaGate API Software exists .
 ## Different classes are defined
+# *Communication*
+Communication with the CAN bus Transmit/ Receive command goes as follow
+The function *write* Transmit a CAN telegram to the CAN bus via the AnaGate device based on two main arguments *COB_ID* and *data* 
+## *identifier* : Or *COB_ID* Which is defined as *Function Code+NodeId*
+### For Transmitting messages using SDO , Function Code *SDO_TX = 0x580* is used.
+### For Receiving messages using SDO , Function Code *SDO_RX = 0x600* is used.
+The NodeId is set in the FPGA to 8 in our Test ;).
+## *data* is a list of integers. where the data length is computed from it.
 
