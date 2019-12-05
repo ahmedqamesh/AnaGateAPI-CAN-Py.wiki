@@ -17,4 +17,3 @@ The function *write* Transmit a CAN telegram to the CAN bus via the AnaGate devi
 ### For Receiving messages using SDO , Function Code *SDO_RX = 0x600* is used.
 The NodeId is set in the FPGA to 8 in our Test ;).
 ## *data* is a list of integers. where the data length is computed from it.
-
