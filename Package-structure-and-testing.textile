@@ -9,11 +9,32 @@ The directory *"/AnagateCAN/analib":https://github.com/ahmedqamesh/AnagateCAN/tr
 ## *"include":https://github.com/ahmedqamesh/AnagateCAN/tree/master/analib/include*: Where all the header files from AnaGate API Software in C exists
 ## *"lib":https://github.com/ahmedqamesh/AnagateCAN/tree/master/analib/lib* : where all library files from AnaGate API Software exists .
 ## Different classes are defined
-# *Communication*
-Communication with the CAN bus Transmit/ Receive command goes as follow
-The function *write* Transmit a CAN telegram to the CAN bus via the AnaGate device based on two main arguments *COB_ID* and *data* 
+# *Testing the package*
+The file "test.py":https://github.com/ahmedqamesh/AnagateCAN/blob/master/test.py includes some simple commands to test the package. Communication with the CAN bus Transmit/ Receive command is using the function *write* Transmit a CAN telegram to the CAN bus via the AnaGate device based on two main arguments *COB_ID* and *data*.
+*Note*: If the data to be read/written is 32 bits (4 bytes) or less, then it can be done in an expedited packet *expedited transfer* (all data is in a single CAN frame) thus only one transmit and one confirm receive is necessary. 
+Generally, the two arguments are defined as follow:
 ## *identifier* : Or *COB_ID* Which is defined as *Function Code+NodeId*
-### For Transmitting messages using SDO , Function Code *SDO_TX = 0x580* is used.
-### For Receiving messages using SDO , Function Code *SDO_RX = 0x600* is used.
-The NodeId is set in the FPGA to 8 in our Test ;).
-## *data* is a list of integers. where the data length is computed from it.
+### The *NodeId*
+### For  messages using SDO , Function Code can be (Transmitting *SDO_TX = 0x580*) or (Receiving *SDO_RX = 0x600*).
+## *data* is a list of integers. where the data length (Number of Bytes) is computed from it.
+### The first element of the data list (*First Byte*) define the mesage Read (0x40) or write (0x2f)
+### The *index* of the message is divided into *two bytes* (*second* and *third* element of the data list).
+### the *subindex* of the message is only *one byte* (*fourth* element of the data list).
+*Read Dictionary request from the master to the node*: Using Expedited read dictionary object
+```diff
+# SDO_TX = 0x600 in gray
+# NodeId = 8 (The *FPGA NodeId* in our Test ;)) in gray
+- cmd = 0x40 in blue
+- id = 0x2200 (an index message based on our manual) in red
+! subindex = 1 in green
+```
+
+```diff
+- text in red
++ text in green
+! text in orange
+# text in gray
+```
+This data list will be defined as follow
+
+## *Expedited write dictionary object*
