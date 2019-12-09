@@ -3,7 +3,3 @@
 CANopen standard allocates the first *4 bits* to a function code and the next *7 bits* of the 11 bit message identifier (*COB-ID*) to address each node on the network with a predefined *node ID* In this way, the number of devices in the CAN network ranges between *0-127 (2^7)*.<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/CANopen-COB-ID-Message-Format-CAN-Frame_2.png" width="700" title=""></p>
 # *CANopen Communication Services*
 The table below shows different Communication Services available by *CANopen*, each defined with a *COB-ID*. The *COB-ID* details which node is sending/receiving data - and what service is used.<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/CANopen-Identifier-Allocation-PDO-SDO-Standardized-Table_3.png" width="700" title=""></p>
-# *SDO CANopen Communication service*
-The SDO services are used to access/change values in the object dictionary of a CANopen device. The *SDO* services utilize a "client/server" behavior where it can access/change values in the object dictionary of a CANopen device.
-For this reason the following settings in our CAN message will be considered
-<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/CANopen-SDO.png" width="700" title=""></p>
