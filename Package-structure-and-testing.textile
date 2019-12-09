@@ -21,15 +21,7 @@ Generally, the two arguments are defined as follow:
 # *Testing the package*
 The file "test.py":https://github.com/ahmedqamesh/AnagateCAN/blob/master/test.py includes some simple commands to test the package. Since the data to be read/written is 32 bits (4 bytes) or less, then it can be done in an expedited packet *expedited transfer* (all data is in a single CAN frame) thus only one transmit and one confirm receive is necessary. 
 ## *Expedited read dictionary object*
-*Read request from the master to the node*: Using Expedited read dictionary object the command will be as follow
-```diff
-# SDO_TX = 0x600
-# NodeId = 8 (The *FPGA NodeId* in our Test ;))
-! cmd = 0x40
-- id = 0x2200 (an index message based on our manual: it will give Byte1 and Byte2)
-+ subindex = 1
-```
-This data list will be defined as <p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/ReadSDO.png" width="600" title=""></p>*Response  message from the node*: looks as below<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/SDOmessage.png" width="700" title=""></p>*COB-ID* = 608 reflects the use of an ‘SDO receive’ (COB-ID = 600 + 8).
+*Read request from the master (Hardware) to the node*: Using Expedited read dictionary object. This data list will be defined as <p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/ReadSDO.png" width="500" title=""></p>*Response message from the node*: looks as below<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/sdomessageResponse.png" width="700" title=""></p>*COB-ID* = 588 reflects the use of an *SDO Response* (COB-ID = 580 + 8).
 *CCS* (client command specifier) is the transfer type (e.g. 1: Download, 2: Upload)
 *t* is a toggle bit (unused)
 *n* is the number of bytes in data bytes 4-7 that do not contain data (valid if e & s are set)
@@ -38,21 +30,17 @@ If set, *s* indicates that data size is shown in n
 *Index* (16 bits) and *subindex* (8 bits) reflect the OD address to be accessed
 [e.g. if the index sent is *0x2200* and subindex is *1* the *Index* (16 bits) = 000000 00100010  and *subindex* (8 bits) = 0001]
 Finally, bytes 4-7 contains the data itself.
-The function *getMessage* in "channel.py":https://github.com/ahmedqamesh/AnagateCAN/blob/master/analib/channel.py the response from the  accessed node by returning *CobId* , *data*, and *datalength (DLC)*.
-running the function *write* with an index *0x2200* and a subindex is *1* will return the following message
-<pre><code>ID: 588
+*Example:* To request the Monitoring values of our Hardware (PSPP 0) [*index = 0x2200+0, subindex = 1*]
+the command will be as follow
+```diff
+# SDO_TX = 0x600
+# NodeId = 8 (The *FPGA NodeId* in our Test ;))
+! cmd = 0x40
+- id = 0x2200 (an index message based on our manual: it will give Byte1 and Byte2)
++ subindex = 1
+```
+The function *getMessage()* in "channel.py":https://github.com/ahmedqamesh/AnagateCAN/blob/master/analib/channel.py get the response from the  accessed node by returning *CobId* , *data*, and *datalength (DLC)*.
+running the function *write* with an index *0x2200* and a subindex is *1* will return the following *Response message*<pre><code>ID: 588
 Data: 43 00 22 01 000000c0
-DLC: 8</code></pre>
-the printed data is in *hex* format to understand which can be understood as follow
-
-The full output of the 
-
-
-00100001100000000001000100000000100000000000000000000000000000000
-
-Using the function 
-
-
-
-
-*Expedited write dictionary object*
+DLC: 8</code></pre>the printed data is in *hex* format to understand which can be understood as follow<p align="center"><img src="https://github.com/ahmedqamesh/AnagateCAN/blob/master/images/sdo2200.png" width="600" title=""></p>The same output can be seen by connecting any Kvaser device (e.g "Kvaser Leaf Light v2":https://www.kvaser.com/software/7330130980146/V1_2_189/kvaser_leaf_light_v2_usersguide.pdf) then run "Kvaser's CanKing":https://www.kvaser.com/canking/for CAN bus monitoring. The same message and its interpretation will be introduced later.
+## *Expedited write dictionary object*
